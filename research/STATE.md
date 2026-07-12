@@ -1,17 +1,22 @@
 # 루프 상태 (매 회차 마지막에 갱신 — 다음 회차의 유일한 인수인계 통로)
 
-PHASE: REVIEW
+PHASE: DONE
 CROSSCHECK_ROUND: 2
 REVIEW_ROUND: 1
 
-NEXT_TASK: REVIEW 1회차 — reviewer 역할(harness/agents/reviewer.md + REVIEW_RUBRIC.md)로
-paper/DRAFT.md 전체(Abstract~VII + References)를 리뷰. 산출물은 `paper/reviews/review-r1.md`
-**하나뿐** — DRAFT.md·research/* 수정 금지 (전역 가드레일 5). 점검 포인트 제안(루브릭 외 추가
-확인): ① 인용 태그 [S##]·† 규약이 전 섹션 일관 적용되는지 ② P1~P4/H1~H3이 research/
-PROBLEMS·HYPOTHESES 문언과 정확 대응하는지 ③ FARL 구분(안중현.md §6-3)·S42 구분 문구가
-Related Work에 있는지 ④ 잔여 이슈 R1(S30 50/50 수치 금지)·R2(갭분석 표현) 위반 여부
-⑤ 단어 예산 준수(전 섹션 실측표가 하단에 있음, 합계 3,381/3,850). 마감 15:30 유의 —
-리뷰는 한 회차에 완결할 것.
+NEXT_TASK: 없음 — 하네스 종결 (REVIEW r1 판정 ACCEPT → DONE, reviewer.md 전이 조건).
+선택 후속(제출 전 카메라레디 권고, paper/reviews/review-r1.md §6): F1 H1 문언에 "or return"
+추가(정확 대응), F2 References ‡ 8건 서지 확정, F3 k=5 매핑 표 appendix, F4 H2 위반률
+지표 검정 명시, F5 가드 하이퍼파라미터 값, F6 S31 계수 확인. 전부 권고 — 필수 아님.
+
+## 최종 결과 (2026-07-12)
+
+- **REVIEW r1 판정: ACCEPT** — 축1 5 / 축2 4 / 축3 5 / 축4 5 / 축5 5 (합 24/25).
+- 인용 스팟체크 3/3 일치([S20] 계수 3종 수치 정확, [S31] 44시나리오·5능력군 프로시딩스
+  교차 확인, [S32] NHTSA 8유형 확인). 분량 독립 재측정 전 섹션 예산 내(3,386/3,850).
+  FARL·S42 구분, R1·R2, † 규약, P/H 대응 전부 통과 (유일 감점: H1 문언 return 누락 = F1).
+- 최종 산출물: paper/DRAFT.md (본문 4p 예산 내, 무결과 가설·프로토콜 논문),
+  paper/reviews/review-r1.md, research/{TOPIC,PROBLEMS,HYPOTHESES,SOURCES}.md.
 
 ## 인간 지시 (2026-07-12, 우선 적용)
 
@@ -19,7 +24,13 @@ Related Work에 있는지 ④ 잔여 이슈 R1(S30 50/50 수치 금지)·R2(갭�
   단 분량 예산(WRITING_RULES)과 인용 규칙은 그대로 준수.
 - **논문 저자 표기 = "NuRiLab"** (WRITING_RULES에도 반영됨).
 
-LAST_ITERATION: WRITE 3회차(마지막) — VI. Limitations & Safety Discussion(341/350w) +
+LAST_ITERATION: REVIEW 1회차 — reviewer 역할로 DRAFT.md 전체 심사, 산출물
+paper/reviews/review-r1.md 하나(DRAFT·research/* 무수정, 가드레일 5 준수). 스팟체크
+3건 웹 대조 전부 일치, 분량 wc 독립 재측정 전 섹션 예산 내, 필수 항목(FARL·S42·R1·
+R2·†·P/H 대응) 전부 통과. 판정 ACCEPT(24/25) → PHASE: DONE. 잔여 권고 F1~F6은
+review-r1.md §6 (체크박스, 카메라레디 전 반영 권장).
+
+(이전) WRITE 3회차(마지막) — VI. Limitations & Safety Discussion(341/350w) +
 VII. Conclusion(141/150w) 작성 → **WRITE 완료, 전 섹션 예산 내 (합계 3,381/3,850w)**.
 VI에 NEXT_TASK 필수 4항목 전부 반영: ① reward hacking 리스크·방어(S06 GR 인용, 클리핑·
 신뢰 게이팅·쿼터 플로어가 IV의 가드임을 명시, H3가 방어 필요성을 실험 질문으로 전환 —
