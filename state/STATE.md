@@ -26,14 +26,24 @@ stalled_agents: []            # agents whose heartbeat lagged Chair's last 2 upd
 | Current Best Result | — (not yet run; P3 output) |
 | Selected candidate | — |
 
+## Experimentation policy (BINDING — see decisions.md D-0001/D-0002)
+
+- **Compute**: Apple M2 · 8 cores · **8 GB RAM** · Metal/MPS · **no CUDA**.
+- **Scale to the machine, not to the paper.** Small/toy-scale runs are fine;
+  optimize for **contribution & novelty**, not absolute SOTA. State the
+  compute limitation honestly as a limitation.
+- **Stack**: MetaWorld (MuJoCo, CPU) + Stable-Baselines3 (PyTorch MPS/CPU).
+  Watch RAM — avoid large replay buffers / many parallel envs.
+- **Self-review is deferred** to after the research completes; do not gate
+  phase progress on it. Proceed when ready.
+
 ## Open questions (carried across phases)
 
 1. **Target venue** — PROTOCOL §0 says IROS 2026 workshop; TASK.md + README say ICML
    (≤4 pages, LaTeX). Pick one at P0; it changes the paper format in P5.
 2. **Paper set** — `papers/PAPER.md` and `papers/auto_research_paper_list.md` are
    placeholders. P1 is blocked until real papers are supplied.
-3. **Stack confirmation** — RUBRIC A2 assumes MetaWorld + Stable-Baselines3. Confirm
-   this is the intended experimental stack for P3.
+3. ~~**Stack confirmation**~~ — RESOLVED (D-0002): MetaWorld + SB3 on M2 CPU/MPS.
 
 ## Phase ledger
 

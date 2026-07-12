@@ -20,6 +20,12 @@ Each candidate is scored **0–5** on every axis by each non-authoring agent
 > Weights sum to **1.00**. A4 is scored as *safety* (higher = lower risk), so all
 > axes are "higher is better" and the weighted mean is directly comparable.
 
+> **Compute budget (BINDING, decisions.md D-0001/D-0002).** Score **A2** against the
+> *actual* machine — Apple M2, 8 cores, **8 GB RAM**, MPS, no CUDA — not paper-scale
+> compute. A candidate that only works at large scale scores low on A2. **Novelty (A1)
+> and evidence (A3) are judged on the mechanism**, not on matching SOTA numbers:
+> a small, cheap experiment that cleanly isolates the contribution scores full marks.
+
 ## Aggregate
 
 ```
