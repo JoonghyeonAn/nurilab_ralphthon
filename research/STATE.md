@@ -4,12 +4,14 @@ PHASE: WRITE
 CROSSCHECK_ROUND: 2
 REVIEW_ROUND: 0
 
-NEXT_TASK: WRITE 시작 — writer 역할(harness/agents/writer.md + WRITING_RULES.md)로
-paper/DRAFT.md 작성. 인간 지시에 따라 회차당 2~3섹션 배칭 허용(마감 15:30): 1회차에
-Abstract + Introduction + Related Work 권장. 조건: TOPIC.md(주제·포지셔닝 표 12행 전부
-related work에 반영), HYPOTHESES.md H1(주 기여)·H2·H3(ablation), findings q1~q3.
-인용 주의사항은 audit-c2 §3 하단 4항목(단일출처 한계 명시 / 50/50 금지 / CoIRL-AD ≈18% /
-S06 v2·S03·S08 실제 제목) 준수. 저자 표기 "NuRiLab".
+NEXT_TASK: WRITE 계속 — writer 역할로 paper/DRAFT.md의 **III. Problem Formulation(≤500w)
++ IV. Proposed Hypothesis & Method(≤800w) + V. Experimental Design(≤700w)** 작성 (2~3섹션
+배칭, 마감 15:30). 재료: PROBLEMS P1~P4(라벨 정확히 대응, Intro에 이미 P1~P4 언급됨),
+HYPOTHESES H1(주)·H2·H3(ablation — 반증 조건 그대로 옮길 것), findings q2(taxonomy 후보
+k=5~8)·q3(λ_c/d_c 메커니즘·유계 적응). V는 WRITING_RULES 규칙 6(환경/지표 정의/베이스라인
+4종/예상 결과/반증 조건) 필수. **S30 인용 시 train/test 맵 분리까지만 — 50/50 수치 금지 (R1)**.
+단일출처 수치는 본문 † 규약(Intro 하단 각주 정의됨) 재사용. 남은 회차: VI+VII → Word Count
+갱신 → REVIEW_ROUND +1, PHASE: REVIEW.
 
 ## 인간 지시 (2026-07-12, 우선 적용)
 
@@ -17,10 +19,12 @@ S06 v2·S03·S08 실제 제목) 준수. 저자 표기 "NuRiLab".
   단 분량 예산(WRITING_RULES)과 인용 규칙은 그대로 준수.
 - **논문 저자 표기 = "NuRiLab"** (WRITING_RULES에도 반영됨).
 
-LAST_ITERATION: CROSSCHECK 라운드 2 (재검증) — audit-c2 작성. C1~C11 반영 파일 대조:
-중요 3/3 완료, 사소 7/8 완료, C8 부분 반영(SOURCES S30 행 "50/50" 무단서 잔존 → R1
-[미해결-감사지적]) + 신규 사소 R2(TOPICS.md L25 "[검증됨-갭분석]" 문법 밖 — 내부 문서라
-저위험). 판정 **PASS** (치명 0/중요 0). CROSSCHECK 종료, PHASE: WRITE 전진.
+LAST_ITERATION: WRITE 1회차 — paper/DRAFT.md 생성, Title+Abstract(143/150w) +
+I. Introduction(633/650w) + II. Related Work(547/550w) 작성. 반영 사항: 포지셔닝 표 11행
+전부 Related Work 5문단에 배치(FARL 구분 의무 이행), P1~P4·H1~H3 라벨 본문 명시,
+단일출처 주장 † 각주 규약 도입(Intro 하단 정의), R1(50/50 미사용)·R2("12 search queries
+across two independent literature sweeps" 서술) 준수, S03·S06 v2·S08 실제 제목으로
+References 등재(인용 소스 31건, 서지 미확정 항목 ‡ 표기). III~VII 미작성 플레이스홀더.
 
 ## 인수인계 메모
 
