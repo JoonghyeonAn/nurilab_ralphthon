@@ -103,7 +103,7 @@ GR[S06] 이식의 미검증성까지 명시한다. 시나리오-클래스 프록
 
 ## 6. 피드백 (카메라레디 전 권고 — ACCEPT이므로 REVISE 불요, 제출 전 반영 권장)
 
-- [ ] F1. [축2 | §IV H1] H1 문언이 "without significant loss of overall success rate"로
+- [x] F1. [축2 | §IV H1] H1 문언이 "without significant loss of overall success rate"로
       HYPOTHESES.md H1의 "성공률·리턴" 중 return을 누락
       → "…overall success rate or return"으로 한 단어 추가해 research/와 정확 대응시킬 것
       (반증 조건은 양쪽 다 성공률만 정량화하므로 그 외 변경 불요).

@@ -56,7 +56,7 @@ FT-CoCA closes the loop that Section III leaves open: one per-class failure stat
 
 **Hypotheses.** The hypotheses correspond one-to-one to the research problems of Section III.
 
-**H1 (main).** In class-structured safe-driving environments, class-conditioned cost adaptation (λ_c, d_c) combined with the class-quota curriculum significantly reduces failure rates on rare, high-severity classes relative to uniform-penalty Lagrangian RL, without significant loss of overall success rate — because per-class channels restore the gradient pressure that aggregation erases (P1) and quotas supply the rare-class data that a static distribution lacks [S18][S30][S16].
+**H1 (main).** In class-structured safe-driving environments, class-conditioned cost adaptation (λ_c, d_c) combined with the class-quota curriculum significantly reduces failure rates on rare, high-severity classes relative to uniform-penalty Lagrangian RL, without significant loss of overall success rate or return — because per-class channels restore the gradient pressure that aggregation erases (P1) and quotas supply the rare-class data that a static distribution lacks [S18][S30][S16].
 
 **H2.** At equal total cost budget, taxonomy-induced multiple constraints ({d_c}, Σ_c d_c = d) achieve a better worst-class safety profile than a single aggregate constraint (d), because an aggregate constraint cannot detect violation redistribution across classes (P2).
 
@@ -148,3 +148,8 @@ RL training for autonomous driving collapses heterogeneous failures into one sca
 | **합계 (전 섹션)** | **3,381** | **3,850** | **전 섹션 예산 내 — WRITE 완료** |
 
 측정 방법: 섹션 본문 전체(인용 태그·각주 포함)를 공백 기준 분할, PowerShell `Measure-Object -Word` (2026-07-12).
+
+## Revision Log
+
+- (r1, F1) §IV H1: "overall success rate" → "overall success rate or return" — HYPOTHESES.md H1과
+  정확 대응 (리뷰 판정 ACCEPT 후 카메라레디 권고 반영). F2~F6은 제출 전 잔여 권고로 유지.
