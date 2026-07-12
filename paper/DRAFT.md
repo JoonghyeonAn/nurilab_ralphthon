@@ -34,15 +34,49 @@ We state three falsifiable hypotheses. (H1) Class-conditioned cost adaptation pl
 
 ## III. Problem Formulation
 
-*(to be written — next iteration)*
+We adopt the constrained-MDP (CMDP) setting standard for safe RL in driving simulators [S30]. A CMDP extends an MDP with a cost function and a budget: a policy π maximizes the expected return J_r(π) subject to J_c(π) ≤ d. In the dominant instantiation the cost is a single scalar channel that aggregates heterogeneous failures: MetaDrive's safe-driving suite, for example, adds one unit of cost per crash step regardless of what was hit [S30]†.
+
+**Failure taxonomy.** Let C = {1, …, k} denote a discrete set of failure classes. We do not invent a taxonomy: operational scenario classifications already exist in driving benchmarks. Bench2Drive groups 44 scenarios into five ability groups — Merging, Overtaking, Emergency Brake, Give Way, Traffic Sign [S31]† — and SafeBench derives eight safety-critical scenario types from NHTSA pre-crash typology [S32]†. Each training scenario carries a class label from such a taxonomy; as a first approximation, whose limits Section VI discusses, a failure inherits the class of the scenario in which it occurs. For a policy π, let ρ_c(π) be its class-c failure rate and J_c(π) its expected class-c cost, so the aggregate cost is J(π) = Σ_c J_c(π).
+
+**The mismatch (P1, P2).** Training constrains only the aggregate J(π) against one budget d; evaluation, as Section I documents, weights failure classes differently [S20][S34]. Two pathologies follow. First (P1), the gradient contribution of class c scales with its empirical frequency, so rare, high-severity classes are starved of learning signal — exactly the classes whose rarity is the certification bottleneck [S18]†. Second (P2), an aggregate constraint is indifferent to the composition of its violations: total cost can satisfy the budget while violations redistribute toward the most severe class, an outcome that class-weighted evaluation penalizes but class-blind training cannot detect.
+
+**The gap (P3) and the risk (P4).** Existing remedies touch one side each (P3): curricula change which scenarios are sampled but not the optimization pressure inside them [S09][S12][S13][S14]; weighting schemes change the penalty but keep the data distribution fixed and the channel structure hand-designed [S10][S16][S17]. We ask whether one per-class failure statistic can drive both. Any such scheme must also control the risk it introduces (P4): adapting weights online makes the effective objective non-stationary, and rare-class statistics are noisy, so unbounded adaptation can oscillate or be gamed [S06][S03].
+
+**Problem statement.** Given a CMDP with a k-class failure taxonomy and total cost budget d, learn a policy that (i) reduces rare-class failure rates relative to class-blind training at comparable overall success (P1), (ii) achieves a better worst-class profile max_c ρ_c than a single aggregate constraint at equal total budget Σ_c d_c = d (P2), and (iii) keeps its adaptation dynamics bounded by design (P4) — using per-class failure statistics as the single signal that drives both the cost structure and the data distribution (P3).
 
 ## IV. Proposed Hypothesis & Method
 
-*(to be written — next iteration)*
+FT-CoCA closes the loop that Section III leaves open: one per-class failure statistic reshapes both the cost structure — where optimization pressure is applied — and the scenario distribution — which data the policy sees. The loop is: tag each scenario with its failure class, maintain windowed per-class failure statistics, adapt per-class multipliers against per-class budgets, and re-allocate scenario sampling quotas from the same statistics.
+
+**Class-conditioned cost adaptation.** We split the single cost channel into k channels, one per class, each with budget d_c, Σ_c d_c = d. The objective is the standard Lagrangian relaxation max_π min_{λ≥0} J_r(π) − Σ_c λ_c (J_c(π) − d_c), optimized primal–dual: the policy ascends the current Lagrangian while each multiplier tracks the observed violation of its own channel, λ_c ← [λ_c + η_λ(Ĵ_c − d_c)]_+. Multiplier adaptation is textbook Lagrangian machinery, validated as the standard safe-RL baseline in our target environment [S30]; multi-channel constraints are likewise precedented, with channels split by time horizon [S17] or by hand-specified risk sources under Bayesian priorities [S16]. What changes is who defines the channels: the failure taxonomy does, with k = 5–8 in our instantiation (Section V), and no channel is hand-designed. How the total budget is allocated across classes — uniform versus severity-proportional using evaluation coefficients [S20] — is treated as an explicit experimental variable rather than fixed by fiat.
+
+**Class-quota curriculum.** The same statistics drive sampling. Let f̂_c be the smoothed failure rate of class c over a sliding window of recent episodes. The scenario sampler draws class c with probability q_c = (1−ε)·f̂_c/Σ_{c′} f̂_{c′} + ε/k: failure-proportional, with a uniform mixing floor ε that keeps every class present in the curriculum. The conditioning variable distinguishes this from difficulty- and potential-based curricula [S13][S14]: quotas track a discrete, auditable failure class rather than a scalar difficulty estimate. A rare class whose failures persist therefore receives more optimization pressure (via λ_c) and more data (via q_c) simultaneously — the two halves that prior work applies separately (P3).
+
+**Bounded adaptation.** Adaptation introduces the risks of P4. The estimates Ĵ_c and f̂_c have the highest variance for exactly the rare classes we care about; unbounded updates can amplify that noise into multiplier runaway or quota oscillation, and adaptive reward signals are a documented target of reward hacking, with defenses actively studied in RLHF-style settings [S06]. We therefore place three guards inside the update rules rather than in an appendix: (i) multiplier clipping, λ_c ∈ [0, λ_max]; (ii) confidence-gated updates — λ_c and q_c are updated only once the window holds at least n_min class-c episodes; (iii) quota smoothing through the mixing floor ε. Keeping failure exposure in the data stream also follows the position that reward-model alignment degrades when training over-represents success [S03]†.
+
+**Hypotheses.** The hypotheses correspond one-to-one to the research problems of Section III.
+
+**H1 (main).** In class-structured safe-driving environments, class-conditioned cost adaptation (λ_c, d_c) combined with the class-quota curriculum significantly reduces failure rates on rare, high-severity classes relative to uniform-penalty Lagrangian RL, without significant loss of overall success rate — because per-class channels restore the gradient pressure that aggregation erases (P1) and quotas supply the rare-class data that a static distribution lacks [S18][S30][S16].
+
+**H2.** At equal total cost budget, taxonomy-induced multiple constraints ({d_c}, Σ_c d_c = d) achieve a better worst-class safety profile than a single aggregate constraint (d), because an aggregate constraint cannot detect violation redistribution across classes (P2).
+
+**H3.** Unbounded per-class adaptation is unstable — rare-class estimation noise induces multiplier oscillation and performance collapse — and the bounded rules above mitigate this (P4).
+
+Each hypothesis carries an explicit falsification condition, stated with the protocol in Section V. H2 and H3 are evaluated as controlled ablations within the H1 setup.
 
 ## V. Experimental Design
 
-*(to be written — next iteration)*
+**Environment and scenarios.** All experiments run on the MetaDrive safe-driving suite (SafeMetaDriveEnv) [S30], which ships the standard Lagrangian baselines and a native cost channel, and whose official protocol separates training from test maps [S30]†. We instantiate class-structured scenario sets at two granularities: k = 5, mapping MetaDrive scenario compositions onto Bench2Drive's five ability groups [S31]†, and k = 8, following SafeBench's NHTSA-pre-crash-derived types [S32]†. Class frequencies are deliberately imbalanced so that two classes are rare by construction, mirroring the long-tail distribution that motivates P1; real-log long-tail scenarios can additionally be imported through ScenarioNet [S41].
+
+**Metrics.** Primary: per-class failure rate ρ_c — the fraction of episodes run in class-c scenarios that end in failure. For H2: worst-class failure rate max_c ρ_c and per-class constraint violation rate (the fraction of evaluation batches with Ĵ_c > d_c). Secondary: episodic cost, success rate, and return as defined by the suite [S30], plus a CARLA-style type-weighted driving score using the Leaderboard coefficients [S20] as an aggregate consistency check. For H3: the oscillation amplitude of each λ_c (peak-to-trough range over a sliding training window) and the collapse frequency (the fraction of runs whose success rate falls below half of its running maximum without recovering).
+
+**Baselines.** ① PPO-Lagrangian with the uniform single-channel cost — the standard configuration of the suite [S30]. ② Fixed severity weighting: the same k-channel structure with static weights transplanted from the CARLA coefficients [S20], no adaptation. ③ Difficulty-based curriculum in the style of CLIC [S13]: re-sampling by predicted failure probability, without class structure. ④ FT-CoCA ablations: cost adaptation only (no quota curriculum) and quota curriculum only (no cost adaptation).
+
+**Protocol.** Five random seeds per configuration; per-class comparisons with Welch's t-test; train/test map separation per the official protocol [S30]. Budget allocation {d_c} ∈ {uniform, severity-proportional} is crossed with FT-CoCA and baseline ②. H2 compares single-budget against multi-budget constraint structure at equal total; H3 compares unbounded, clipping-only, and clipping-plus-confidence-gating adaptation rules within the H1 setup.
+
+**Expected results and falsification conditions.** If H1 holds, FT-CoCA reduces the failure rates of the two rarest classes relative to ① while overall success stays within noise, and outperforms both single-half ablations in ④ — evidence that the closed loop, not either half, does the work. **H1 is rejected if**, over 5 seeds, the relative reduction in rare-class failure rate (the two lowest-frequency classes) versus ① is not statistically significant (p ≥ 0.05) or falls below 10%, or if success rate drops by 5 percentage points or more. If H2 holds, the {d_c} structure satisfies a "no critical-class violation" criterion more often than the single budget at equal total. **H2 is rejected if** the worst-class failure-rate improvement is not significant over 5 seeds (Welch's t-test, p ≥ 0.05). If H3 holds, removing the guards of Section IV yields visibly larger multiplier oscillation and more frequent collapse. **H3 is rejected if** unbounded and bounded adaptation do not differ significantly (p ≥ 0.05) in λ_c oscillation amplitude and collapse frequency — in which case the defenses are unnecessary and the method simplifies.
+
+Negative outcomes are informative and will be reported: a negative H1 with positive single-half ablations indicates the two halves interfere; a negative H2 says aggregate constraints suffice and the taxonomy earns nothing; a negative H3 removes two hyperparameters.
 
 ## VI. Limitations & Safety Discussion
 
@@ -83,6 +117,7 @@ We state three falsifiable hypotheses. (H1) Class-conditioned cost adaptation pl
 - [S34] H. Caesar et al., "nuPlan: A Closed-Loop ML-Based Planning Benchmark for Autonomous Vehicles," CVPR ADP3 Workshop, 2021; arXiv:2106.11810.
 - [S38] S. Xie, L. Kong et al., "Are VLMs Ready for Autonomous Driving? An Empirical Study from the Reliability, Data, and Metric Perspectives (DriveBench)," ICCV 2025; arXiv:2501.04003.
 - [S40] S. Tetteh, C. Fleming, "Seeing Before Colliding: Anticipatory Safe RL with Frozen Vision-Language Models," arXiv:2606.11266, 2026.
+- [S41] Q. Li et al., "ScenarioNet: Open-Source Platform for Large-Scale Traffic Scenario Simulation and Modeling," NeurIPS Datasets & Benchmarks, 2023.
 - [S42] Y. Luo et al., "Unleashing VLA Potentials in Autonomous Driving via Explicit Learning from Failures," arXiv:2603.01063, 2026.
 - [S43] ‡ "SERA: From Failures to Fixes — LLM-Driven Scenario Repair for Self-Evolving Autonomous Driving," arXiv:2505.22067, 2025.
 - [S44] ‡ "Auto MC-Reward: Automated Dense Reward Design with Large Language Models," CVPR 2024.
@@ -98,6 +133,10 @@ We state three falsifiable hypotheses. (H1) Class-conditioned cost adaptation pl
 | Title + Abstract | 143 (제목 블록 19 + 초록 124) | 150 | OK |
 | I. Introduction | 633 (각주 포함) | 650 | OK |
 | II. Related Work | 547 | 550 | OK |
-| III~VII | 미작성 | — | 다음 회차 |
+| III. Problem Formulation | 456 | 500 | OK |
+| IV. Proposed Hypothesis & Method | 597 | 800 | OK |
+| V. Experimental Design | 523 | 700 | OK |
+| VI~VII | 미작성 | — | 다음 회차 |
+| **누계 (작성분)** | **2,899** | 3,850 | VI(350)+VII(150) 여유 951 |
 
 측정 방법: 섹션 본문 전체(인용 태그·각주 포함)를 공백 기준 분할, PowerShell `Measure-Object -Word` (2026-07-12).

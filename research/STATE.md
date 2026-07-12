@@ -4,14 +4,15 @@ PHASE: WRITE
 CROSSCHECK_ROUND: 2
 REVIEW_ROUND: 0
 
-NEXT_TASK: WRITE 계속 — writer 역할로 paper/DRAFT.md의 **III. Problem Formulation(≤500w)
-+ IV. Proposed Hypothesis & Method(≤800w) + V. Experimental Design(≤700w)** 작성 (2~3섹션
-배칭, 마감 15:30). 재료: PROBLEMS P1~P4(라벨 정확히 대응, Intro에 이미 P1~P4 언급됨),
-HYPOTHESES H1(주)·H2·H3(ablation — 반증 조건 그대로 옮길 것), findings q2(taxonomy 후보
-k=5~8)·q3(λ_c/d_c 메커니즘·유계 적응). V는 WRITING_RULES 규칙 6(환경/지표 정의/베이스라인
-4종/예상 결과/반증 조건) 필수. **S30 인용 시 train/test 맵 분리까지만 — 50/50 수치 금지 (R1)**.
-단일출처 수치는 본문 † 규약(Intro 하단 각주 정의됨) 재사용. 남은 회차: VI+VII → Word Count
-갱신 → REVIEW_ROUND +1, PHASE: REVIEW.
+NEXT_TASK: WRITE 마지막 — writer 역할로 paper/DRAFT.md의 **VI. Limitations & Safety
+Discussion(≤350w) + VII. Conclusion(≤150w)** 작성 (배칭 허용, 마감 15:30). VI 필수 내용:
+① reward hacking 리스크와 방어(WRITING_RULES 규칙 7, 안중현.md §1 — S06 GR·클리핑·게이팅,
+H3가 직접 검증함을 연결) ② "시나리오 클래스 ≈ 실패 클래스" 1차 근사의 한계 (findings q2
+미해결 의문 — III에서 "Section VI discusses" 예고했으므로 반드시 이행) ③ VLM 온라인 분류
+확장은 지연·신뢰성 한계로 범위 외 (HYPOTHESES 폐기 항목, S07·S38) ④ 단일출처(†) 주장 다수·
+시뮬레이션 한정 검증 한계. 완료 후: Word Count 실측 갱신(전 섹션 합계) → STATE.md에서
+REVIEW_ROUND: 1, PHASE: REVIEW로 전이. 잔여 예산: 총 3,850 중 누계 2,899 — VI+VII 합계
+500w 상한이므로 여유 있음.
 
 ## 인간 지시 (2026-07-12, 우선 적용)
 
@@ -19,12 +20,15 @@ k=5~8)·q3(λ_c/d_c 메커니즘·유계 적응). V는 WRITING_RULES 규칙 6(�
   단 분량 예산(WRITING_RULES)과 인용 규칙은 그대로 준수.
 - **논문 저자 표기 = "NuRiLab"** (WRITING_RULES에도 반영됨).
 
-LAST_ITERATION: WRITE 1회차 — paper/DRAFT.md 생성, Title+Abstract(143/150w) +
-I. Introduction(633/650w) + II. Related Work(547/550w) 작성. 반영 사항: 포지셔닝 표 11행
-전부 Related Work 5문단에 배치(FARL 구분 의무 이행), P1~P4·H1~H3 라벨 본문 명시,
-단일출처 주장 † 각주 규약 도입(Intro 하단 정의), R1(50/50 미사용)·R2("12 search queries
-across two independent literature sweeps" 서술) 준수, S03·S06 v2·S08 실제 제목으로
-References 등재(인용 소스 31건, 서지 미확정 항목 ‡ 표기). III~VII 미작성 플레이스홀더.
+LAST_ITERATION: WRITE 2회차 — III. Problem Formulation(456/500w) + IV. Proposed
+Hypothesis & Method(597/800w) + V. Experimental Design(523/700w) 작성 (인간 지시 배칭).
+반영 사항: P1~P4 라벨을 III의 소절 구조로 정확 대응(문제 정식화 = CMDP + 클래스별 J_c/ρ_c),
+H1~H3을 IV에 HYPOTHESES.md 문언 그대로 대응시키고 반증 조건(p≥0.05, 10%, 5%p, 5시드
+Welch)은 V에 원문 임계값 그대로 이식, V는 규칙 6 전 항목(환경 SafeMetaDriveEnv+k=5/8
+클래스 구성 / 지표 정의 6종 / 베이스라인 ①~④ / 예상 결과 / 반증 조건) 충족. R1 준수:
+S30은 "separates training from test maps"까지만 서술(50/50 수치 없음). † 규약을 S30 스텝당
+cost·S31 44×5·S32 8유형·S18·S03 단일출처 세부사항에 적용. S41(ScenarioNet) References
+신규 등재(SOURCES 기등록·활성). 누계 2,899/3,850w.
 
 ## 인수인계 메모
 
