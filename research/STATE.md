@@ -1,30 +1,31 @@
 # 루프 상태 (매 회차 마지막에 갱신 — 다음 회차의 유일한 인수인계 통로)
 
-PHASE: SCOUT
+PHASE: CROSSCHECK
 CROSSCHECK_ROUND: 0
 REVIEW_ROUND: 0
 
-NEXT_TASK: 시드 확인 3차 배치(마지막) — 안중현.md §4~§5의 미확인 항목 중 ReCoVLA(arXiv 2606.09630),
-SARM/SARM2(SARM은 ICLR 2026 poster), LRM(arXiv 2603.16065), Compositional Behavioral Semantics,
-World models position 중 3~5건을 확인해 SOURCES.md에 등록하라 (S09부터). ReCoVLA(최근접 경쟁작)와
-SARM(subtask reward 선행) 우선. 이후 남는 시드(RoboReward, Robometer, RoboProcessBench)는
-DEEPDIVE에서 필요 시 확인해도 된다 — 3차 배치가 끝나면 탐색 축 A1~A4 검색으로 넘어갈 것.
+NEXT_TASK: verifier 역할로 research/* 전체를 CROSSCHECK_RULES.md 체크리스트에 따라 감사하고
+research/crosscheck/audit-c1.md 작성. 특히 (i) "(확인 예정)" 표기 소스들의 실존 스팟체크,
+(ii) H1의 반증 조건 구체성, (iii) S42(Unleashing VLA from Failures)와의 신규성 구분 검증.
 
-LAST_ITERATION: iter 2 (2026-07-12, SCOUT) — 시드 2차 배치 5건 확인·등록: [S04] FARL, [S05] CaP-X,
-[S06] Gradient Regularization, [S07] TIC-VLA, [S08] ReCouPLe. 전부 실존 확인 (S04만 신뢰도 중, 나머지 상).
+LAST_ITERATION: 세션 직접 수행 (2026-07-12, SCOUT 3차~HYPOTHESES 고속 진행) — 리서치 서브에이전트
+4종 수합(시드 14건 전수 검증→S21~S29, 갭 분석→S09~S20, 벤치마크→S30~S41, 워크숍·경쟁작→S42~S46).
+TOPIC.md 확정(T1 "실패 taxonomy 조건화 cost 적응+커리큘럼", 28/30), findings 3건(q1~q3),
+PROBLEMS 4건(P1~P4), HYPOTHESES 3건 중 H1 선정 (H2·H3은 보조 분석으로 흡수).
 
 ## 인수인계 메모
 
-- (iter 2) [S04] FARL의 시드 수치 "실패 73.1% 감소"는 **arXiv 초록에서 직접 확인됨** (IR failures
-  73.1%↓, 성능 11.3%↑) — `[단일출처-S04]`로 사용 가능. 단 FARL의 도메인은 자율주행이 아니라
-  **real-world manipulation**이고 학회 채택 미확인(arXiv만) → 신뢰도 '중'.
-- (iter 2) [S08] 시드명 "ReCouPLe"는 프레임워크명, 실제 논문 제목은 "Causally Robust Reward
-  Learning from Reason-Augmented Preference Feedback" (ICLR 2026, USC). 인용 시 실제 제목으로.
-- (iter 2) [S05] CaP-RL은 독립 논문이 아니라 CaP-X 프레임워크의 구성요소 — 시드의 "CaP-X / CaP-RL"
-  병기는 한 논문을 가리킴.
-- (iter 1) [S01] CoIRL-AD의 시드 수치 "충돌률 27% 상대 감소"는 arXiv 초록에 **없음** — 논문에 쓰려면
-  원문(PDF) 본문에서 확인 필요, 그 전까지 `[미검증]`. arXiv v2가 2026-06-15에 나왔으니 v2 기준 확인 권장.
-- (iter 1) [S03]의 실제 제목은 "Position: Good Embodied Reward Models Need **Bad Behavior Data**"
-  (시드의 "bad robot data"는 통칭). ICML 2026 position track **spotlight**.
-- (iter 1) [S02] FTC는 arXiv 버전을 못 찾음 — ICML 포스터 페이지가 유일한 서지 근거.
-- (이전 회차가 다음 회차에게 남기는 말. 최근 것이 위로 오게 추가)
+- (세션) 루프 스크립트는 STOP으로 정지 상태 — 재개하려면 STOP 파일 삭제 후 loop.ps1 실행.
+  단 iter 2가 계획했던 시드 3차 배치(S09부터)는 세션이 다른 번호 체계로 이미 완료(S21~S29) —
+  재개 시 NEXT_TASK 기준으로 진행할 것.
+- (세션) 최위험 경쟁작 = S42 (실패 3범주→RL 피드백, AD, NAVSIM). related work 정면 구분 필수.
+- (세션) CoIRL-AD 수치는 "≈18% 순수 충돌률 감소(0.22%→0.18% vs LAW)" [검증됨-S01]로 인용.
+  27%는 L2 가중(L2·Col) 지표 — ICML 카메라레디 초록 표현. 혼용 금지.
+- (iter 2) [S04] FARL의 "실패 73.1% 감소"는 arXiv 초록에서 확인됨 (IR failures 73.1%↓, 성능 11.3%↑)
+  — `[단일출처-S04]`. 단 도메인은 **manipulation**, 학회 채택 미확인 → 신뢰도 '중'.
+- (iter 2) [S08] "ReCouPLe"는 프레임워크명, 논문 제목은 "Causally Robust Reward Learning from
+  Reason-Augmented Preference Feedback" (ICLR 2026, USC).
+- (iter 2) [S05] CaP-RL은 CaP-X 프레임워크의 구성요소 — 한 논문.
+- (iter 1) [S03] 실제 제목 "Position: Good Embodied Reward Models Need Bad Behavior Data"
+  (ICML 2026 position spotlight).
+- (iter 1) [S02] FTC는 arXiv 버전 미발견 — ICML 포스터 페이지가 유일 서지 근거.
