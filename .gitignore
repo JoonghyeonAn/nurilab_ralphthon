@@ -30,3 +30,7 @@ wandb/
 checkpoints/
 *.ckpt
 *.pth
+
+# --- credentials (절대 커밋 금지) ---
+key.md
+harness/agents/key.md
