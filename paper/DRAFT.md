@@ -80,11 +80,17 @@ Negative outcomes are informative and will be reported: a negative H1 with posit
 
 ## VI. Limitations & Safety Discussion
 
-*(to be written — next iteration)*
+**Reward hacking of adaptive signals.** Any scheme that adapts its own cost signal invites the policy to game the adaptation — the central risk imported by P4. FT-CoCA keeps the attack surface deliberately small: the taxonomy, class budgets, and cost definitions are fixed; only the k multipliers and sampling quotas adapt, and only inside the guards of Section IV (multiplier clipping, confidence-gated updates, quota floor). H3 turns the necessity of these guards into an experimental question with an explicit rejection condition rather than a design assumption. Defenses against hacking of adaptive reward signals are actively studied in RLHF and verifiable-reward settings, notably gradient regularization [S06]; whether such defenses transfer to class-conditioned constraint adaptation is untested, and we read a negative H3 as evidence that our guards are redundant, not that the risk is absent.
+
+**Scenario class as failure proxy.** As announced in Section III, a failure inherits the class of the scenario in which it occurs. This first approximation conflates scenario type with failure type: one merging scenario can end in a rear-end collision or an off-road excursion, so per-class statistics mix distinct failure mechanisms and bias both multipliers and quotas. Granularity compounds the issue — coarse k blurs attribution, fine k starves estimation — and our protocol probes only k = 5 and k = 8. Event-level failure classification would sharpen attribution but reintroduces the reliability problem below.
+
+**No online semantic classification.** The natural extension — classifying failures online with a VLM — is excluded by design: semantic inference is inherently delayed relative to real-time control [S07]†, and driving-domain VLMs show documented reliability gaps, producing plausible but visually ungrounded judgments [S38]. Metadata-based scenario tagging keeps the loop fast and auditable; VLM classification remains an offline extension path.
+
+**Evidence and scope.** Several load-bearing claims rest on a single primary source each (marked †), including the benchmark taxonomies that define our classes. All proposed validation is simulation-only, and our constructed class imbalance approximates rather than reproduces real long-tail distributions [S18]†. This paper specifies hypotheses and a protocol; it reports no experimental results.
 
 ## VII. Conclusion
 
-*(to be written — next iteration)*
+RL training for autonomous driving collapses heterogeneous failures into one scalar cost, while the evaluation protocols that certify the same policies weight failure types explicitly. We formalized this mismatch in a CMDP whose cost is structured by a discrete failure taxonomy, and proposed FT-CoCA, which uses one per-class failure statistic to adapt per-class Lagrangian multipliers and scenario-sampling quotas in a single closed loop. Three falsifiable hypotheses — selective rare-class failure reduction (H1), a better worst-class profile at equal total budget (H2), and the necessity of bounded adaptation (H3) — are paired with a MetaDrive protocol [S30] and explicit rejection conditions. The design is deliberately minimal: no learned reward model, no VLM in the loop, an auditable cost structure. If the hypotheses survive, the failure taxonomies that benchmarks already ship become a training signal for safe driving RL, not an evaluation-only artifact.
 
 ## References
 
@@ -94,6 +100,7 @@ Negative outcomes are informative and will be reported: a negative H1 with posit
 - [S03] R. Tian, Y. Wu, A. Bajcsy, "Position: Good Embodied Reward Models Need Bad Behavior Data," ICML 2026 position track spotlight; arXiv:2606.01036.
 - [S04] H. Li et al., "Failure-Aware RL: Reliable Offline-to-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation," arXiv:2601.07821, 2026.
 - [S06] J. Ackermann, M. Noukhovitch, T. Ishida, M. Sugiyama, "Gradient Regularization Mitigates Reward Hacking in RLHF and Verifiable Rewards," ICML 2026; arXiv:2602.18037.
+- [S07] Z. Huang et al., "TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic Environments," ICML 2026 poster; arXiv:2602.02459.
 - [S08] M. Hwang, Y. Korkmaz, D. Seita, E. Bıyık, "Causally Robust Reward Learning from Reason-Augmented Preference Feedback," ICLR 2026; arXiv:2603.04861.
 - [S09] Z. Sheng et al., "CurricuVLM: Towards Safe Autonomous Driving via Personalized Safety-Critical Curriculum Learning with Vision-Language Models," Transportation Research Part C, vol. 185, 2026; arXiv:2502.15119.
 - [S10] Y. Chen et al., "ROAD: Responsibility-Oriented Reward Design," arXiv:2505.24317, 2025.
@@ -136,7 +143,8 @@ Negative outcomes are informative and will be reported: a negative H1 with posit
 | III. Problem Formulation | 456 | 500 | OK |
 | IV. Proposed Hypothesis & Method | 597 | 800 | OK |
 | V. Experimental Design | 523 | 700 | OK |
-| VI~VII | 미작성 | — | 다음 회차 |
-| **누계 (작성분)** | **2,899** | 3,850 | VI(350)+VII(150) 여유 951 |
+| VI. Limitations & Safety Discussion | 341 | 350 | OK |
+| VII. Conclusion | 141 | 150 | OK |
+| **합계 (전 섹션)** | **3,381** | **3,850** | **전 섹션 예산 내 — WRITE 완료** |
 
 측정 방법: 섹션 본문 전체(인용 태그·각주 포함)를 공백 기준 분할, PowerShell `Measure-Object -Word` (2026-07-12).

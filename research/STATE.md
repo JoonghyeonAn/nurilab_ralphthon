@@ -1,18 +1,17 @@
 # 루프 상태 (매 회차 마지막에 갱신 — 다음 회차의 유일한 인수인계 통로)
 
-PHASE: WRITE
+PHASE: REVIEW
 CROSSCHECK_ROUND: 2
-REVIEW_ROUND: 0
+REVIEW_ROUND: 1
 
-NEXT_TASK: WRITE 마지막 — writer 역할로 paper/DRAFT.md의 **VI. Limitations & Safety
-Discussion(≤350w) + VII. Conclusion(≤150w)** 작성 (배칭 허용, 마감 15:30). VI 필수 내용:
-① reward hacking 리스크와 방어(WRITING_RULES 규칙 7, 안중현.md §1 — S06 GR·클리핑·게이팅,
-H3가 직접 검증함을 연결) ② "시나리오 클래스 ≈ 실패 클래스" 1차 근사의 한계 (findings q2
-미해결 의문 — III에서 "Section VI discusses" 예고했으므로 반드시 이행) ③ VLM 온라인 분류
-확장은 지연·신뢰성 한계로 범위 외 (HYPOTHESES 폐기 항목, S07·S38) ④ 단일출처(†) 주장 다수·
-시뮬레이션 한정 검증 한계. 완료 후: Word Count 실측 갱신(전 섹션 합계) → STATE.md에서
-REVIEW_ROUND: 1, PHASE: REVIEW로 전이. 잔여 예산: 총 3,850 중 누계 2,899 — VI+VII 합계
-500w 상한이므로 여유 있음.
+NEXT_TASK: REVIEW 1회차 — reviewer 역할(harness/agents/reviewer.md + REVIEW_RUBRIC.md)로
+paper/DRAFT.md 전체(Abstract~VII + References)를 리뷰. 산출물은 `paper/reviews/review-r1.md`
+**하나뿐** — DRAFT.md·research/* 수정 금지 (전역 가드레일 5). 점검 포인트 제안(루브릭 외 추가
+확인): ① 인용 태그 [S##]·† 규약이 전 섹션 일관 적용되는지 ② P1~P4/H1~H3이 research/
+PROBLEMS·HYPOTHESES 문언과 정확 대응하는지 ③ FARL 구분(안중현.md §6-3)·S42 구분 문구가
+Related Work에 있는지 ④ 잔여 이슈 R1(S30 50/50 수치 금지)·R2(갭분석 표현) 위반 여부
+⑤ 단어 예산 준수(전 섹션 실측표가 하단에 있음, 합계 3,381/3,850). 마감 15:30 유의 —
+리뷰는 한 회차에 완결할 것.
 
 ## 인간 지시 (2026-07-12, 우선 적용)
 
@@ -20,15 +19,16 @@ REVIEW_ROUND: 1, PHASE: REVIEW로 전이. 잔여 예산: 총 3,850 중 누계 2,
   단 분량 예산(WRITING_RULES)과 인용 규칙은 그대로 준수.
 - **논문 저자 표기 = "NuRiLab"** (WRITING_RULES에도 반영됨).
 
-LAST_ITERATION: WRITE 2회차 — III. Problem Formulation(456/500w) + IV. Proposed
-Hypothesis & Method(597/800w) + V. Experimental Design(523/700w) 작성 (인간 지시 배칭).
-반영 사항: P1~P4 라벨을 III의 소절 구조로 정확 대응(문제 정식화 = CMDP + 클래스별 J_c/ρ_c),
-H1~H3을 IV에 HYPOTHESES.md 문언 그대로 대응시키고 반증 조건(p≥0.05, 10%, 5%p, 5시드
-Welch)은 V에 원문 임계값 그대로 이식, V는 규칙 6 전 항목(환경 SafeMetaDriveEnv+k=5/8
-클래스 구성 / 지표 정의 6종 / 베이스라인 ①~④ / 예상 결과 / 반증 조건) 충족. R1 준수:
-S30은 "separates training from test maps"까지만 서술(50/50 수치 없음). † 규약을 S30 스텝당
-cost·S31 44×5·S32 8유형·S18·S03 단일출처 세부사항에 적용. S41(ScenarioNet) References
-신규 등재(SOURCES 기등록·활성). 누계 2,899/3,850w.
+LAST_ITERATION: WRITE 3회차(마지막) — VI. Limitations & Safety Discussion(341/350w) +
+VII. Conclusion(141/150w) 작성 → **WRITE 완료, 전 섹션 예산 내 (합계 3,381/3,850w)**.
+VI에 NEXT_TASK 필수 4항목 전부 반영: ① reward hacking 리스크·방어(S06 GR 인용, 클리핑·
+신뢰 게이팅·쿼터 플로어가 IV의 가드임을 명시, H3가 방어 필요성을 실험 질문으로 전환 —
+규칙 7 충족) ② "실패가 발생한 시나리오의 클래스" 1차 근사의 한계(시나리오 유형≠실패
+유형 혼동, k 조립도 트레이드오프 — III의 "Section VI discusses" 예고 이행, findings q2)
+③ VLM 온라인 분류는 지연 [S07]†·신뢰성 [S38] 한계로 설계상 범위 외, 오프라인 확장
+경로로만 유지(HYPOTHESES 폐기 항목 정합) ④ 단일출처(†) 주장 다수 + 시뮬레이션 한정
+검증 + 무결과(가설·프로토콜 논문) 명시. S07(TIC-VLA) References 신규 등재(SOURCES
+기등록·활성 확인). Word Count 표 전 섹션 실측으로 갱신.
 
 ## 인수인계 메모
 
