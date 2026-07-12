@@ -1,13 +1,15 @@
 # 루프 상태 (매 회차 마지막에 갱신 — 다음 회차의 유일한 인수인계 통로)
 
-PHASE: CROSSCHECK
-CROSSCHECK_ROUND: 1
+PHASE: WRITE
+CROSSCHECK_ROUND: 2
 REVIEW_ROUND: 0
 
-NEXT_TASK: 재검증(라운드 2) — audit-c1의 C1~C11이 전부 처리(체크)되었음. verifier 역할로
-반영 여부만 빠르게 확인하라 (핵심: C1 태그 강등 11곳, C2 P4 재서술, C3 ReCoVLA/SARM/LRM 구분
-추가). 새 웹 검증은 불필요 — 파일 대조만. 판정 후 CROSSCHECK_ROUND ≥ 2이므로 규칙에 따라
-잔여 이슈가 있어도 태그만 남기고 PHASE: WRITE로 전진하라.
+NEXT_TASK: WRITE 시작 — writer 역할(harness/agents/writer.md + WRITING_RULES.md)로
+paper/DRAFT.md 작성. 인간 지시에 따라 회차당 2~3섹션 배칭 허용(마감 15:30): 1회차에
+Abstract + Introduction + Related Work 권장. 조건: TOPIC.md(주제·포지셔닝 표 12행 전부
+related work에 반영), HYPOTHESES.md H1(주 기여)·H2·H3(ablation), findings q1~q3.
+인용 주의사항은 audit-c2 §3 하단 4항목(단일출처 한계 명시 / 50/50 금지 / CoIRL-AD ≈18% /
+S06 v2·S03·S08 실제 제목) 준수. 저자 표기 "NuRiLab".
 
 ## 인간 지시 (2026-07-12, 우선 적용)
 
@@ -15,12 +17,16 @@ NEXT_TASK: 재검증(라운드 2) — audit-c1의 C1~C11이 전부 처리(체크
   단 분량 예산(WRITING_RULES)과 인용 규칙은 그대로 준수.
 - **논문 저자 표기 = "NuRiLab"** (WRITING_RULES에도 반영됨).
 
-LAST_ITERATION: 세션 직접 수행 (PATCH) — audit-c1의 중요 3건(C1 태그 문법 11곳 강등, C2 P4
-과대 귀속 분리, C3 ReCoVLA·SARM·LRM 구분 추가)과 사소 8건(C4 S06 v2 개명, C5 저자 보강,
-C6 S18 유형, C7 정지표지 단일출처 분리, C8 PID/50:50 명확화, C9 S47 등록·승격, C10 S42/S09
-구분 정밀화, C11 H2·H3 임계값) 전건 반영. audit-c1 체크박스 전부 [x].
+LAST_ITERATION: CROSSCHECK 라운드 2 (재검증) — audit-c2 작성. C1~C11 반영 파일 대조:
+중요 3/3 완료, 사소 7/8 완료, C8 부분 반영(SOURCES S30 행 "50/50" 무단서 잔존 → R1
+[미해결-감사지적]) + 신규 사소 R2(TOPICS.md L25 "[검증됨-갭분석]" 문법 밖 — 내부 문서라
+저위험). 판정 **PASS** (치명 0/중요 0). CROSSCHECK 종료, PHASE: WRITE 전진.
 
 ## 인수인계 메모
+
+- (audit-c2/WRITE 필수) ① [단일출처-S##] 인용은 본문에 한계 명시. ② S30 인용 시 "train/test
+  맵 분리"까지만 — **50/50 수치 금지** (R1). ③ TOPICS.md의 "[검증됨-갭분석]" 표현을 논문에
+  옮기지 말 것 — "12종 검색어 갭분석" 서술 사용 (R2). ④ 잔여 이슈는 R1·R2 두 건뿐, 전부 사소.
 
 - (세션/PATCH) 논문 인용 시 태그 의미: [단일출처-S##, 원문 확인]은 "원문 대조는 됐으나 독립
   출처 1개" — WRITE에서 [단일출처]는 본문에 그 한계를 명시하고 쓸 것 (WRITING_RULES 준수).
