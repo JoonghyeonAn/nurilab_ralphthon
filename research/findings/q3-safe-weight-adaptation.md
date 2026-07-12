@@ -4,23 +4,24 @@
 
 메커니즘의 뼈대는 constrained RL의 Lagrangian 승수를 클래스별로 분해하는 것이다:
 클래스 c마다 cost 채널 J_c와 예산 d_c를 두면 승수 λ_c가 위반 정도에 따라 자동 적응한다
-— 이는 검증된 표준 기법(PPO-Lag/SAC-Lag [검증됨-S30], 시간지평 분리 [S17], 위험소스별
+— 이는 검증된 표준 기법(PPO-Lag/SAC-Lag [단일출처-S30], 시간지평 분리 [S17], 위험소스별
 우선순위 [S16])의 자연스러운 확장이다. 신규성은 승수 적응 자체가 아니라 **채널 구조를
 실패 taxonomy가 정의하고, 같은 분류 통계가 커리큘럼(클래스 쿼터 샘플링)까지 구동**하는
 닫힌 루프에 있다. 적응 스킴의 알려진 리스크는 reward hacking과 불안정 — 방어로 (i) 승수
-클리핑/정규화, (ii) gradient regularization 계열 [검증됨-S06], (iii) 성공 데이터 편중 방지
+클리핑/정규화, (ii) gradient regularization 계열 [단일출처-S06], (iii) 성공 데이터 편중 방지
 차원에서 실패 데이터 노출 유지 [단일출처-S03]를 설계에 포함한다.
 
 ## 세부 근거
 
-- MetaDrive 공식 Safe Exploration 벤치마크: PPO-Lag/SAC-Lag(PID 승수), CPO 비교, cost limit=1,
-  train/test 50/50 맵 분리 프로토콜 [검증됨-S30] — 우리 실험이 따를 표준 틀.
+- MetaDrive 공식 Safe Exploration 벤치마크: PPO-Lag/SAC-Lag(PID 승수는 SAC-Lag에 적용), CPO
+  비교, cost limit=1, train/test 맵 분리(원문은 분리만 명시, 50/50 수치는 후속 관행 —
+  audit-c1 C8) [단일출처-S30] — 우리 실험이 따를 표준 틀.
 - multi-constraint 선행: LSTC(단기/장기 제약 분리) [단일출처-S17], BAP-SRL(위험소스별 제약
   우선순위의 베이지안 게이팅) [단일출처-S16] — 채널 분해가 학습 가능함의 근거. 단 채널이
   사전 정의라는 것이 우리와의 차이.
-- reward hacking 방어: 보상 정확도-flatness 연결에 기반한 gradient regularization [검증됨-S06].
-  적응적 가중은 "환경이 보상을 바꾸는" 비정상성(non-stationarity)을 도입하므로 적응 속도
-  제한(승수 학습률·클리핑)이 필요 — Lagrangian 문헌의 표준 논점.
+- reward hacking 방어: 보상 정확도-flatness 연결에 기반한 gradient regularization [단일출처-S06,
+  v2 제목 "Mitigates"]. 적응적 가중은 "환경이 보상을 바꾸는" 비정상성(non-stationarity)을
+  도입하므로 적응 속도 제한(승수 학습률·클리핑)이 필요 — Lagrangian 문헌의 표준 논점.
 - 커리큘럼 결합: 클래스별 실패 통계로 시나리오 샘플링 쿼터를 조정 — 난이도 기반(CLIC [S13]),
   학습잠재력 기반 [S14], 서술 기반(CurricuVLM [S09]) 선행과 달리 기준이 이산 실패 클래스.
 - 이론 배경(선택적): subtask/클래스 분해의 정당화로 behavioral semantics 기반 state abstraction
@@ -37,3 +38,8 @@
 
 - 클래스별 예산 d_c의 설정 원칙 (균등 vs 심각도 비례 vs 규제 기반) — 실험 변수로.
 - 적응 가중과 쿼터 커리큘럼의 상호작용(이중 적응의 안정성) — H3 성격의 ablation 필요.
+
+## 수정 이력
+
+- (PATCH, audit-c1 반영) C1: [검증됨] 단일 ID 태그를 [단일출처]로 강등. C4: S06 v2 개명 반영.
+  C8: PID 승수의 SAC-Lag 한정 및 50/50 수치의 출처 상태 명확화.

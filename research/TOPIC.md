@@ -21,13 +21,16 @@
 | 구분 대상 | 그쪽 | 우리 |
 |---|---|---|
 | FARL [S04] | 단일 범주(개입요구 실패)의 회피·복구, manipulation | 다범주 taxonomy를 학습 신호로, driving |
-| CurricuVLM [S09] | VLM 자유형 실패 서술→맞춤 시나리오 생성 (reward 불변) | 이산 taxonomy→cost 가중 적응 + 클래스 쿼터 샘플링 |
+| CurricuVLM [S09] | VLM 자유형 실패 서술→맞춤 시나리오 생성 (보상 조정은 보고되지 않음) | 이산 taxonomy→cost 가중 적응 + 클래스 쿼터 샘플링 |
 | ROAD [S10] | 책임 소재 단일 축→충돌 페널티 스케일 (커리큘럼 없음) | 다축 실패 유형, 가중은 온라인 적응, 커리큘럼 결합 |
-| Unleashing VLA from Failures [S42] | 실패 3범주 진단→교정 샘플 RL 주입 (VLA 파인튜닝) | 실패 클래스가 cost 구조·데이터 분포 자체를 구동 |
+| Unleashing VLA from Failures [S42] | 실패 3범주 진단→교정 **샘플 수준** 재주입 (VLA 파인튜닝, 점수 최대화) | **시나리오 수준** 클래스 쿼터 + cost/제약 구조 적응 (제약 만족) |
 | SERA [S43] | LLM 실패 분석→시나리오 검색·파인튜닝 (RL 아님) | RL 훈련 루프 내 적응 |
 | Seeing Before Colliding [S40] | 사전(anticipatory) VLM 위험 cost | 사후(post-failure) 분류 통계 기반 적응 |
 | Multi-constraint Lagrangian [S16][S17] | 수동 정의 제약 채널의 승수 적응 | taxonomy가 채널 구조 자체를 정의·갱신 |
 | Auto MC-Reward [S44] / LLM 보상 수정 [S45] | 보상 코드 재작성 (설계 결함 진단) | 가중 벡터의 온라인 적응 (에이전트 실패 진단) |
+| ReCoVLA [S24] | VLA 실패 **복구**용 reward 재컴파일 (manipulation) | 분류→가중·커리큘럼, driving 제약 RL |
+| SARM/SARM2 [S26][S27] | 태스크 **스테이지** 조건 reward model (taxonomy·안전 제약 무관) | 실패 클래스 조건 cost 채널 |
+| LRM [S21] (RoboReward [S22]·Robometer [S23] 계열) | VLM 온라인 reward 생성 (범용 로봇 reward model) | VLM 비사용 상태기반 제약 RL — reward 모델을 학습하지 않음 |
 
 ## 타깃 워크숍 (실존 확인 [S46])
 

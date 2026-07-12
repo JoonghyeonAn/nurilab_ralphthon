@@ -9,11 +9,11 @@
 | S03 | Position: Good Embodied Reward Models Need Bad Behavior Data | Ran Tian, Yilin Wu, Andrea Bajcsy (CMU) | 2026 | arXiv:2606.01036 | position paper (ICML 2026 position track spotlight) | 상 | 시드 Tier1 / 실패 데이터 → reward model 정렬, motivation 논거 | 활성 |
 | S04 | Failure-Aware RL: Reliable Offline-to-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation (FARL) | Huanyu Li, Kun Lei, Sheng Zang, Kaizhe Hu, Yongyuan Liang, Bo An, Xiaoli Li, Huazhe Xu | 2026 | arXiv:2601.07821 | arXiv 프리프린트 | 중 | 시드 Tier3 / related work 구분 의무 대상 (실패 회피·복구 vs 우리: 실패 분류→커리큘럼) | 활성 |
 | S05 | CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation (CaP-RL 포함) | Letian Fu, Justin Yu, Karim El-Refai 외 13명 (Fei-Fei Li, Yuke Zhu, Ken Goldberg, Linxi Fan 포함) | 2026 | arXiv:2603.22435, https://icml.cc/virtual/2026/poster/66369 | 학회 논문(ICML 2026 poster) | 상 | 시드 Tier1 / verifiable reward(RLVR)→manipulation, reward 설계 근거 | 활성 |
-| S06 | Gradient Regularization Prevents Reward Hacking in Reinforcement Learning from Human Feedback and Verifiable Rewards | Johannes Ackermann, Michael Noukhovitch, Takashi Ishida, Masashi Sugiyama (RIKEN AIP) | 2026 | arXiv:2602.18037 | 학회 논문(ICML 2026) | 상 | 시드 Tier2 / adaptive reward 스킴의 reward hacking 방어 레퍼런스 | 활성 |
+| S06 | Gradient Regularization Mitigates Reward Hacking in RLHF and Verifiable Rewards (v2 2026-07-03 개명 — v1 제목 "…Prevents…") | Johannes Ackermann, Michael Noukhovitch, Takashi Ishida, Masashi Sugiyama (RIKEN AIP) | 2026 | arXiv:2602.18037 | 학회 논문(ICML 2026) | 상 | 시드 Tier2 / adaptive reward 스킴의 reward hacking 방어 레퍼런스 — 인용 시 v2 제목 사용 | 활성 |
 | S07 | TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic Environments | Zhiyu Huang, Yun Zhang, Johnson Liu, Rui Song, Chen Tang, Jiaqi Ma (UCLA Mobility Lab) | 2026 | arXiv:2602.02459, https://icml.cc/virtual/2026/poster/65809 | 학회 논문(ICML 2026 poster) | 상 | 시드 Tier2 / semantic inference latency — VLM 실패 분류의 온라인 확장 시 지연 문제 | 활성 |
 | S08 | Causally Robust Reward Learning from Reason-Augmented Preference Feedback (ReCouPLe) | Minjune Hwang, Yigit Korkmaz, Daniel Seita, Erdem Bıyık (USC) | 2026 | arXiv:2603.04861 | 학회 논문(ICLR 2026) | 상 | 시드 Tier3 / 자연어 rationale로 reward의 causal confusion 보정 — 워크숍 스토리 프레이밍 접속점 | 활성 |
-| S09 | CurricuVLM (VLM 기반 개인화 안전-임계 커리큘럼, 원제 전문 확인 예정) | (확인 예정) | 2025 arXiv / 2026 Transportation Research Part C 게재 | arXiv:2502.15119 | 저널 논문 | 상 | 최근접 선행 A: VLM이 unsafe 이벤트를 서술형 분석→개인화 시나리오 커리큘럼. taxonomy 없음, reward 안 건드림 | 활성 |
-| S10 | ROAD: Responsibility-Oriented Reward Design (책임 비율 기반 충돌 페널티 스케일링) | (확인 예정) | 2025 | arXiv:2505.24317 | arXiv 프리프린트 | 중 | 최근접 선행 B: VLM+LLM+교통법 KG로 사고 책임 분류→페널티 차등. 축이 책임 단일 차원, 커리큘럼 없음 | 활성 |
+| S09 | CurricuVLM: Towards Safe Autonomous Driving via Personalized Safety-Critical Curriculum Learning with Vision-Language Models | Zihao Sheng, Zilin Huang, Yansong Qu, Yue Leng, Sruthi Bhavanam, Sikai Chen | 2025 arXiv / TR Part C vol.185 (2026) 게재 확인 | arXiv:2502.15119 | 저널 논문 | 상 | 최근접 선행 A: VLM이 unsafe 이벤트를 서술형 분석→개인화 시나리오 커리큘럼. taxonomy 없음, 보상 조정은 보고되지 않음 | 활성 |
+| S10 | ROAD: Responsibility-Oriented Reward Design (책임 비율 기반 충돌 페널티 스케일링, r=λ×P×{1,0.5,0}) | Yongming Chen 외 8인 | 2025 | arXiv:2505.24317 | arXiv 프리프린트 | 중 | 최근접 선행 B: VLM+LLM+교통법 KG로 사고 책임 분류→페널티 차등 (-20 균일 페널티 비판 원문 확인). 축이 책임 단일 차원, 커리큘럼 없음(고정 2000 시나리오) | 활성 |
 | S11 | Reward (Mis)design for Autonomous Driving | W. Bradley Knox 외 | 2023 (Artificial Intelligence) / arXiv 2021 | arXiv:2104.13906 | 저널 논문 | 상 | AD 보상 설계 표준 비판 — 균일/부적절 페널티 문제의 motivation 근거 | 활성 |
 | S12 | CAT: Closed-loop Adversarial Training for Safe End-to-End Driving | (확인 예정) | 2023 (CoRL) | arXiv:2310.12432 | 학회 논문(CoRL 2023) | 상 | 실패 주도 시나리오 재샘플링 닫힌 루프 — 커리큘럼 축 선행 | 활성 |
 | S13 | CLIC: Continual Driving Policy Optimization with Closed-Loop Individualized Curricula | Niu 외 | 2023/2024 | arXiv:2309.14209 | arXiv 프리프린트 | 중 | 충돌 확률 예측 기반 개별화 시나리오 샘플링 — 난이도 기준 커리큘럼 선행 | 활성 |
@@ -21,7 +21,7 @@
 | S15 | From Attacks to Curricula: Learnability-Guided Adversarial Training | Mei 외 | 2026 | arXiv:2606.14032 | arXiv 프리프린트 | 중 | behavioral fingerprint 기반 learnable 취약점 겨냥 동적 커리큘럼 — taxonomy 없음(초록 기준) | 활성 |
 | S16 | BAP-SRL: Bayesian Adaptive Priority Safe RL (원제 전문 확인 예정) | (확인 예정) | 2026 | arXiv:2601.21679 | arXiv 프리프린트 | 중 | 위험 소스별 제약에 베이지안 우선순위 — "유형별 cost 분리" 최근접, 단 제약이 사전 정의 | 활성 |
 | S17 | Long and Short-Term Constraints Driven Safe RL for Autonomous Driving (LSTC) | (확인 예정) | 2024 | arXiv:2403.18209 | arXiv 프리프린트 | 중 | 제약의 시간지평 이원화 — multi-constraint 선행 | 활성 |
-| S18 | Curse of Rarity for Autonomous Vehicles | Henry X. Liu, Shuo Feng | 2024 (Nature Communications) | nature.com/articles/s41467-024-49194-0 | 저널 논문 | 상 | 안전-임계 이벤트 희소성이 근본 병목 — long-tail 문제의식 정식화 | 활성 |
+| S18 | Curse of Rarity for Autonomous Vehicles | Henry X. Liu, Shuo Feng | 2024 (Nature Communications 15:4808) | nature.com/articles/s41467-024-49194-0 | Nature Comms **Comment**(권위지 논평) | 상 | 안전-임계 이벤트 희소성이 근본 병목 — long-tail 문제의식 정식화 (유형 정밀화: audit-c1 C6) | 활성 |
 | S19 | Learning Traffic Crashes as Language (CrashLLM) | (확인 예정) | 2024 | arXiv:2406.10789 | arXiv 프리프린트 | 중 | LLM이 14개 충돌 유형·심각도 분류 92%+ — "실패 분류기 실현 가능성" 근거 (분석 전용, RL 없음) | 활성 |
 | S20 | CARLA Autonomous Driving Leaderboard — 평가 규정 (유형별 인프랙션 페널티 계수) | CARLA 팀 | 접속 2026-07-12 | leaderboard.carla.org/evaluation_v1_0/ | 공식 문서 | 상 | 평가는 유형별 차등(보행자 0.50, 차량 0.60, 신호 0.70…) — 훈련 보상과의 불일치 훅 | 활성 |
 | S21 | Large Reward Models: Generalizable Online Robot Reward Generation with Vision-Language Models | Yanru Wu, Weiduo Yuan, Ang Qi, Vitor Guizilini, Jiageng Mao, Yue Wang | 2026 | arXiv:2603.16065 | arXiv 프리프린트 | 중 | 시드 Tier3 / VLM 온라인 reward generator (process·completion·temporal contrastive 3종 신호) | 활성 |
@@ -40,16 +40,17 @@
 | S34 | nuPlan: A Closed-Loop ML-Based Planning Benchmark for Autonomous Vehicles | H. Caesar 외 (Motional) | 2021 (CVPR ADP3 워크숍) | arXiv:2106.11810 | 벤치마크 논문 | 상 | 70+ 시나리오 타입 자동 태깅, CLS 곱셈 게이트 지표 — 유형별 평가의 또 다른 실례 | 활성 |
 | S35 | SafeRL-Kit: Evaluating Efficient Reinforcement Learning Methods for Safe Autonomous Driving | L. Zhang 외 | 2022 (ICML SL4AD 워크숍) | arXiv:2206.08528 | 워크숍 논문 | 중 | AD용 Safe RL 툴킷(Safety Layer, Recovery RL, off-policy Lag 등) — 평가 시뮬레이터명은 본문 확인 필요 | 활성 |
 | S36 | DriveLM: Driving with Graph Visual Question Answering | OpenDriveLab | 2024 (ECCV Oral) | arXiv:2312.14150 | 학회 논문 | 상 | 주행 장면의 VLM 구조화 서술/추론 실현 가능성 근거 (DriveLM-nuScenes 360k QA, DriveLM-CARLA) | 활성 |
-| S37 | Automated Evaluation of Large Vision-Language Models on Self-Driving Corner Cases (CODA-LM) | (확인 예정) | 2025 (WACV) | arXiv:2404.10595 | 학회 논문 | 상 | 실세계 코너케이스 9,768장면 — VLM의 실패 장면 기술·분류 가능성 직접 근거 | 활성 |
-| S38 | Are VLMs Ready for Autonomous Driving? An Empirical Study from the Reliability, Data, and Metric Perspectives (DriveBench) | (확인 예정) | 2025 (ICCV) | arXiv:2501.04003 | 학회 논문 | 상 | VLM이 시각 근거 없이 그럴듯한 답 생성·손상 민감 — VLM 분류기 신뢰성 한계(Limitations 인용) | 활성 |
+| S37 | Automated Evaluation of Large Vision-Language Models on Self-Driving Corner Cases (CODA-LM) | Kai Chen 외 13인 | 2025 (WACV 게재 확인) | arXiv:2404.10595 | 학회 논문 | 상 | 실세계 코너케이스 9,768장면 — VLM의 실패 장면 기술·분류 가능성 직접 근거 | 활성 |
+| S38 | Are VLMs Ready for Autonomous Driving? An Empirical Study from the Reliability, Data, and Metric Perspectives (DriveBench) | Shaoyuan Xie, Lingdong Kong 외 | 2025 (ICCV 게재 — GitHub·학회 사이트 교차 확인) | arXiv:2501.04003 | 학회 논문 | 상 | VLM이 시각 근거 없이 그럴듯한 답 생성·손상 민감 — VLM 분류기 신뢰성 한계(Limitations 인용) | 활성 |
 | S39 | VLM-RL: A Unified Vision Language Models and Reinforcement Learning Framework for Safe Autonomous Driving | (확인 예정) | 2024 | arXiv:2412.15544 | arXiv 프리프린트 | 중 | VLM을 CARLA RL의 보상 신호로 쓴 선례 | 활성 |
 | S40 | Seeing Before Colliding: Anticipatory Safe RL with Frozen Vision-Language Models | S. Tetteh, C. Fleming | 2026 | arXiv:2606.11266 | arXiv 프리프린트 | 중 | 최근접 경쟁작 C: frozen VLM의 사전(anticipatory) 위험 cost + 제약 RL, MetaDrive 파국 이벤트 41%→26% — 우리(사후 분류→가중·커리큘럼)와 메커니즘 구분 필요 | 활성 |
 | S41 | ScenarioNet: Open-Source Platform for Large-Scale Traffic Scenario Simulation and Modeling | Q. Li 외 (MetaDrive 팀) | 2023 (NeurIPS D&B) | github.com/metadriverse/scenarionet | 학회 논문 | 상 | Waymo·nuScenes·nuPlan 실주행 시나리오를 MetaDrive로 임포트 — long-tail 실데이터 확장 경로 | 활성 |
-| S42 | Unleashing VLA Potentials in Autonomous Driving via Explicit Learning from Failures | (확인 예정) | 2026 | arXiv:2603.01063 | arXiv 프리프린트 | 중 | **최위험 경쟁작**: 실패를 3범주(planning/reasoning/execution)로 진단→교정 샘플 RL 주입(NAVSIM SOTA). 유형별 cost 가중·커리큘럼 없음, VLA 파인튜닝 맥락 — 정면 구분 필수 | 활성 |
+| S42 | Unleashing VLA Potentials in Autonomous Driving via Explicit Learning from Failures | Yuechen Luo, Qimao Chen, Fang Li, Shaoqing Xu 외 (총 8인) | 2026 (v1 03-01) | arXiv:2603.01063 | arXiv 프리프린트 | 중 | **최위험 경쟁작**: 실패를 3범주(planning/reasoning/execution)로 진단→교정 샘플(샘플 수준) RL 재주입(NAVSIM SOTA). 유형별 cost 가중·시나리오 수준 커리큘럼 없음, VLA 파인튜닝 맥락 — 정면 구분 필수 | 활성 |
 | S43 | SERA: From Failures to Fixes — LLM-Driven Scenario Repair for Self-Evolving Autonomous Driving | (확인 예정) | 2025 | arXiv:2505.22067 | arXiv 프리프린트 | 중 | 경쟁작: LLM 실패 패턴 분석→시나리오 뱅크 검색·표적 파인튜닝. taxonomy·reward 조정 없음, RL 아님 | 활성 |
 | S44 | Auto MC-Reward: Automated Dense Reward Design with Large Language Models | (확인 예정) | 2024 (CVPR) | openaccess.thecvf.com (CVPR 2024) | 학회 논문 | 상 | 인접: LLM Trajectory Analyzer가 실패 분석→보상 코드 반복 재작성 (Minecraft) — "가중 적응"이 아닌 "코드 재작성" | 활성 |
 | S45 | When LLM Reward Design Fails: Diagnostic-Driven Refinement for Sparse Structured RL | (확인 예정) | 2026 | arXiv:2605.28918 | arXiv 프리프린트 | 중 | 인접: failure-mode taxonomy 기반 진단→보상 수정 — 단 taxonomy 대상이 보상 설계 결함(에이전트 실패 아님), MiniGrid/MuJoCo | 활성 |
 | S46 | IROS 2026 공식 — 개최 정보·워크숍 목록 (86개, Safe World Models/PPNIV/AI Meets Autonomy/HEAI 등) | IEEE/RSJ | 접속 2026-07-12 | 2026.ieee-iros.org | 공식 문서 | 상 | 타깃 워크숍 실존 근거: Pittsburgh 2026-09-27~10-01, 워크숍 채택 통보 6/16 완료, 개별 CFP 마감 8월말~9월초 예상(2025 전례) | 활성 |
+| S47 | Balancing Progress and Safety: A Novel Risk-Aware Objective for RL in Autonomous Driving (원제 §I에서 균일 페널티 비합리 사례 확인) | (저자 확인 예정 — audit-c1 C9) | 2025 | arXiv:2505.06737 | arXiv 프리프린트 | 중 | 균일 페널티의 비합리 행동 사례: 대기 누적 페널티 > 충돌 페널티 → "충돌 선택" (§I 원문 확인, audit-c1) | 활성 |
 
 ## 검증 메모 (등록 시점 확인 사항)
 
@@ -57,7 +58,8 @@
   ① 27%는 ICML 2026 카메라레디 초록의 "27% relative reduction in collision rate **weighted by L2 error**"
   (Table 1의 L2·Col 결합 지표, LAW 0.15→0.11) 기준. ② **순수 평균 충돌률 기준은 18%** (v1 초록 명시,
   LAW 0.22%→0.18%; 참고 UniAD† 0.31%, VAD† 0.22%). ③ arXiv v2 본문에는 백분율 주장 없이 표만 존재.
-  → 논문 인용 시: "≈18% relative reduction in average collision rate (0.22%→0.18% vs LAW)" `[검증됨-S01]`.
+  → 논문 인용 시: "≈18% relative reduction in average collision rate (0.22%→0.18% vs LAW)" `[단일출처-S01]`
+  (태그 정정: audit-c1 C1 — 원문 대조 확인은 됐으나 독립 출처는 1개).
 - **[S09~S20] 등록 근거 (2026-07-12, 갭 분석 에이전트)**: 링크 실접속 기반 조사로 등록. "(확인 예정)"
   표기 항목(원제 전문·저자)은 CROSSCHECK 페이즈 스팟체크 대상. 갭 진단 결론: "이산 실패 taxonomy를
   공통 축으로 reward shaping과 커리큘럼을 동시 조건화하는 닫힌 루프"는 7종 검색어로 미발견 —
