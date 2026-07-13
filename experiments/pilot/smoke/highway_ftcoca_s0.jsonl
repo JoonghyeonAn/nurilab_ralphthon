@@ -1,0 +1,2 @@
+{"step": 1500, "method": "ftcoca", "seed": 0, "rates": {"highway": 0.0, "merge": 0.0, "intersection": 0.3333333333333333}, "lam": [1.0433333333333334, 1.0358333333333334, 1.0175], "train_fail": {"highway": 0.95, "merge": 0.8333333333333334, "intersection": 0.45}, "wall": 290.6}
+{"step": 3000, "method": "ftcoca", "seed": 0, "rates": {"highway": 0.0, "merge": 0.0, "intersection": 0.3333333333333333}, "lam": [1.0708333333333335, 1.0691666666666668, 1.04], "train_fail": {"highway": 0.6666666666666666, "merge": 0.75, "intersection": 0.55}, "wall": 572.1}

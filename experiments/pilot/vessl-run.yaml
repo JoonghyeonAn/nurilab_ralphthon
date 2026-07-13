@@ -1,0 +1,26 @@
+# VESSL Run — FT-CoCA pilot (paper §V 축소판)
+# 제출: vessl run create -f experiments/pilot/vessl-run.yaml
+# 사전 조건: vessl configure (조직/프로젝트 인증)
+name: ftcoca-pilot
+description: "FT-CoCA vs uniform-penalty Lagrangian — per-class failure rates (3 seeds x 2 methods)"
+resources:
+  cluster: vessl-gcp-oregon        # 조직 기본 클러스터로 교체 가능
+  preset: gpu-l4-small             # L4 1장이면 충분 (정책은 소형 MLP, 병목은 CPU 시뮬레이션)
+image: quay.io/vessl-ai/torch:2.3.1-cuda12.1
+import:
+  /root/code: local:///../../      # 리포 루트 업로드 (git push 후에는 git url로 교체 권장)
+run:
+  - workdir: /root/code
+    command: |
+      pip install -q stable-baselines3 gymnasium highway-env matplotlib
+      cd experiments/pilot
+      for M in uniform ftcoca; do
+        for S in 0 1 2; do
+          python train.py --method $M --env highway --seed $S \
+            --steps 120000 --eval-every 20000 --eval-episodes 50 --outdir /output/results &
+        done
+      done
+      wait
+      python plot_results.py --indir /output/results --outdir /output/figures
+export:
+  /output: vessl-artifact://
